@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Transición Profesional y Comparador</title>
+  <style>
+    /* PALETA 60-30-10 */
+    :root {
+      --dominante-bg: #F5F7FA;      /* 60% Blanco humo */
+      --secundario-navy: #0F294A;   /* 30% Azul marino */
+      --acento-orange: #F97316;     /* 10% Naranja (solo botones de acción) */
+      --acento-orange-hover: #EA580C;
+      --card-bg: #FFFFFF;
+      --border-subtle: #CBD5E1;
+      --text-body: #1E293B;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--dominante-bg);
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    /* ENCABEZADO WEB (30% Azul Marino) */
+    header {
+      background-color: var(--secundario-navy);
+      color: #FFFFFF;
+      padding: 16px 32px;
+      box-shadow: 0 2px 10px rgba(15, 41, 74, 0.15);
+    }
+
+    .header-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .nav-interfaces {
+      display: flex;
+      gap: 10px;
+    }
+
+    .nav-interfaces a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-interfaces a.active {
+      background-color: #FFFFFF;
+      color: var(--secundario-navy);
+      font-weight: 700;
+    }
+
+    /* LAYOUT WEB EN DOS COLUMNAS */
+    main {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .full-width-section {
+      grid-column: 1 / -1;
+    }
+
+    section.card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(15, 41, 74, 0.04);
+    }
+
+    h1, h2, h3 {
+      color: var(--secundario-navy);
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* BOTONES DE ACCIÓN (10% Naranja) */
+    .btn-action {
+      background-color: var(--acento-orange);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-action:hover {
+      background-color: var(--acento-orange-hover);
+    }
+
+    /* BOTONES NEUTROS (Sin naranja para respetar el 10%) */
+    .btn-neutral {
+      background-color: var(--dominante-bg);
+      color: var(--secundario-navy);
+      border: 1px solid var(--secundario-navy);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-neutral:hover {
+      background-color: #E2E8F0;
+    }
+
+    /* FUNCIONALIDAD 1: VERIFICACIÓN DE REQUISITOS ANTES DE POSTULAR */
+    .req-badge {
+      display: inline-block;
+      background-color: var(--secundario-navy);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .req-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .req-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background-color: var(--dominante-bg);
+      font-size: 0.9rem;
+    }
+
+    .req-status {
+      font-weight: 700;
+      color: var(--secundario-navy);
+      font-size: 0.82rem;
+    }
+
+    /* FUNCIONALIDAD 3 + IA: EXPLORADOR DE SECTORES COMPATIBLES */
+    .ai-disclaimer {
+      background-color: var(--dominante-bg);
+      border: 1px solid var(--secundario-navy);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+
+    .ai-controls-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .calc-explanation {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--text-body);
+    }
+
+    .sector-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .sector-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .sector-title {
+      font-weight: 700;
+      color: var(--secundario-navy);
+      font-size: 1rem;
+    }
+
+    .sector-pct {
+      font-weight: 700;
+      color: var(--secundario-navy);
+      background-color: var(--dominante-bg);
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--secundario-navy);
+      font-size: 0.85rem;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 8px;
+      background-color: var(--dominante-bg);
+      border-radius: 4px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background-color: var(--secundario-navy);
+    }
+
+    .sector-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    /* FUNCIONALIDAD 2: COMPARADOR DE OFERTAS */
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background-color: var(--secundario-navy);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    th:first-child {
+      border-top-left-radius: 8px;
+    }
+
+    th:last-child {
+      border-top-right-radius: 8px;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--dominante-bg);
+    }
+
+    .criteria-label {
+      font-weight: 700;
+      color: var(--secundario-navy);
+    }
+
+    /* MODAL CORREGIR PERFIL */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 41, 74, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      padding: 22px;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .modal-card input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      margin: 8px 0 14px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 30% SECUNDARIO: ENCABEZADO AZUL MARINO -->
+  <header>
+    <div class="header-container">
+      <div class="brand-group">
+        <span class="brand">Conecta Empleo</span>
+        <span style="font-size: 0.85rem; opacity: 0.85;">| Transición Profesional y Reconversión (Web)</span>
+      </div>
+      <nav class="nav-interfaces" aria-label="Selector de interfaces">
+        <a href="index.html">1. Estudiantes (Móvil)</a>
+        <a href="interfaz2.html" class="active">2. Cambio Sector (Web)</a>
+        <a href="interfaz3.html">3. Modo Accesible</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- FUNCIONALIDAD 1: VERIFICACIÓN DE REQUISITOS ANTES DE POSTULAR -->
+    <section class="card" aria-labelledby="titulo-verificacion">
+      <h1 id="titulo-verificacion">Verificación previa de requisitos</h1>
+      <p class="subtitle">Vacante seleccionada: <strong>Product Owner / Analista Funcional — FinTech Sur</strong></p>
+
+      <div class="req-badge" id="contadorRequisitos">Cumples 4 de 5 requisitos clave</div>
+
+      <ul class="req-list">
+        <li class="req-item">
+          <span>✓ Gestión de proyectos y coordinación con stakeholders (4+ años)</span>
+          <span class="req-status">Cumplido (CV)</span>
+        </li>
+        <li class="req-item">
+          <span>✓ Análisis de procesos de negocio y KPIs operativos</span>
+          <span class="req-status">Cumplido (CV)</span>
+        </li>
+        <li class="req-item">
+          <span>✓ Metodologías ágiles (Scrum / Kanban)</span>
+          <span class="req-status">Cumplido (Certificación)</span>
+        </li>
+        <li class="req-item">
+          <span>✓ Inglés intermedio-avanzado (B2)</span>
+          <span class="req-status">Cumplido (Perfil)</span>
+        </li>
+        <li class="req-item" id="req-5">
+          <span>△ Experiencia previa directa en sector FinTech / Banca</span>
+          <span class="req-status" id="req-5-estado">Brecha transferible</span>
+        </li>
+      </ul>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+        <button type="button" class="btn-action" onclick="postularConVerificacion()">
+          Postular destacando habilidades transferibles
+        </button>
+        <button type="button" class="btn-neutral" onclick="marcarExperienciaEquivalente()">
+          Acreditar experiencia equivalente
+        </button>
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDAD 3 + IA: EXPLORADOR DE SECTORES COMPATIBLES + CONTROL DE USUARIO -->
+    <section class="card" aria-labelledby="titulo-sectores">
+      <h2 id="titulo-sectores">Explorador de sectores compatibles (IA)</h2>
+
+      <!-- Aviso explícito de que es una estimación + Controles del usuario -->
+      <div class="ai-disclaimer">
+        <p>
+          <strong>Nota de transparencia:</strong> Los porcentajes son una <em>estimación orientativa</em> basada en tus habilidades transferibles, no un filtro definitivo.
+        </p>
+        <div class="ai-controls-bar">
+          <button type="button" class="btn-neutral" onclick="toggleCalculoIA()">¿Cómo se calcula?</button>
+          <button type="button" class="btn-neutral" onclick="abrirModalPerfil()">Corregir mi perfil</button>
+        </div>
+        <div class="calc-explanation" id="explicacionCalculo">
+          <strong>Fórmula de estimación:</strong> Ponderamos 50% tus habilidades técnicas/blandas actuales (<span id="skillsActualesText">Gestión de Operaciones, Excel Avanzado, Liderazgo, Scrum</span>), 30% demanda del mercado y 20% cursos puente disponibles.
+        </div>
+      </div>
+
+      <!-- Tarjetas de sectores -->
+      <div id="contenedorSectores">
+        <div class="sector-card" id="sector-edtech">
+          <div class="sector-top">
+            <span class="sector-title">EdTech &amp; Gestión de Producto Digital</span>
+            <span class="sector-pct">88% compatibilidad (estimada)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 88%;"></div></div>
+          <p style="font-size: 0.83rem; color: var(--text-muted);">
+            Tus habilidades en coordinación y mejora de procesos se transfieren directamente a Product Operations.
+          </p>
+          <div class="sector-footer">
+            <button type="button" class="btn-neutral" onclick="descartarSector('sector-edtech')">Descartar sector</button>
+            <button type="button" class="btn-action" onclick="explorarVacantesSector('EdTech')">Ver 14 vacantes</button>
+          </div>
+        </div>
+
+        <div class="sector-card" id="sector-logistica">
+          <div class="sector-top">
+            <span class="sector-title">Supply Chain &amp; Analítica Logística</span>
+            <span class="sector-pct">82% compatibilidad (estimada)</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 82%;"></div></div>
+          <p style="font-size: 0.83rem; color: var(--text-muted);">
+            Alta demanda de perfiles con dominio de KPIs y optimización operativa.
+          </p>
+          <div class="sector-footer">
+            <button type="button" class="btn-neutral" onclick="descartarSector('sector-logistica')">Descartar sector</button>
+            <button type="button" class="btn-action" onclick="explorarVacantesSector('Supply Chain')">Ver 9 vacantes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDAD 2: COMPARADOR DE OFERTAS -->
+    <section class="card full-width-section" aria-labelledby="titulo-comparador">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h2 id="titulo-comparador" style="margin-bottom: 4px;">Comparador estratégico de ofertas</h2>
+          <p class="subtitle" style="margin-bottom: 8px;">Evalúa condiciones reales antes de decidir tu cambio de sector.</p>
+        </div>
+        <button type="button" class="btn-neutral" onclick="resaltarMejorOpcion()">Resaltar mejor equilibrio</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="tablaComparador">
+          <thead>
+            <tr>
+              <th>Criterio de evaluación</th>
+              <th>Oferta A: Product Analyst (EdTech)</th>
+              <th>Oferta B: Especialista Operaciones (Logística)</th>
+              <th>Oferta C: Consultor Procesos (Banca)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="criteria-label">Remuneración mensual</td>
+              <td>S/ 5,800 + bono anual</td>
+              <td>S/ 5,400 netos</td>
+              <td>S/ 6,500 + utilidades</td>
+            </tr>
+            <tr>
+              <td class="criteria-label">Modalidad</td>
+              <td>Híbrido (2 días oficina)</td>
+              <td>Presencial (Lunes a Viernes)</td>
+              <td>Híbrido (3 días oficina)</td>
+            </tr>
+            <tr>
+              <td class="criteria-label">Ubicación</td>
+              <td>Miraflores, Lima</td>
+              <td>Callao / Ate</td>
+              <td>San Isidro, Lima</td>
+            </tr>
+            <tr>
+              <td class="criteria-label">Beneficios clave</td>
+              <td>EPS 100%, presupuesto cursos US$ 500</td>
+              <td>Movilidad, alimentación cubierta</td>
+              <td>EPS 80%, seguro vida ley, horario verano</td>
+            </tr>
+            <tr>
+              <td class="criteria-label">Línea de crecimiento</td>
+              <td>Alta: paso a Product Manager en 12 meses</td>
+              <td>Media: Jefatura de Turno en 24 meses</td>
+              <td>Alta: Subgerencia de Transformación</td>
+            </tr>
+            <tr>
+              <td class="criteria-label">Acción</td>
+              <td><button type="button" class="btn-action" onclick="postularComparador('Oferta A: Product Analyst')">Postular a A</button></td>
+              <td><button type="button" class="btn-action" onclick="postularComparador('Oferta B: Especialista Operaciones')">Postular a B</button></td>
+              <td><button type="button" class="btn-action" onclick="postularComparador('Oferta C: Consultor Procesos')">Postular a C</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: CORREGIR MI PERFIL -->
+  <div class="modal-backdrop" id="modalCorregirPerfil" role="dialog" aria-modal="true" aria-labelledby="tituloModalPerfil">
+    <div class="modal-card">
+      <h2 id="tituloModalPerfil">Corregir habilidades y experiencia</h2>
+      <p class="subtitle">Si la IA interpretó mal tu trayectoria, edita tus habilidades clave aquí para recalcular los sectores.</p>
+      <label for="inputSkills" style="font-weight: 600; font-size: 0.85rem; color: var(--secundario-navy);">Habilidades principales</label>
+      <input type="text" id="inputSkills" value="Gestión de Operaciones, Excel Avanzado, Liderazgo, Scrum">
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn-neutral" onclick="cerrarModalPerfil()">Cancelar</button>
+        <button type="button" class="btn-action" onclick="guardarCorreccionPerfil()">Recalcular compatibilidad</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function marcarExperienciaEquivalente() {
+      document.getElementById('contadorRequisitos').textContent = 'Cumples 5 de 5 requisitos clave';
+      document.getElementById('req-5-estado').textContent = 'Cumplido (Equivalencia)';
+    }
+
+    function postularConVerificacion() {
+      alert('Postulación enviada con resumen de requisitos verificados.');
+    }
+
+    function toggleCalculoIA() {
+      const box = document.getElementById('explicacionCalculo');
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function descartarSector(id) {
+      const card = document.getElementById(id);
+      card.style.display = 'none';
+    }
+
+    function abrirModalPerfil() {
+      document.getElementById('modalCorregirPerfil').style.display = 'flex';
+    }
+
+    function cerrarModalPerfil() {
+      document.getElementById('modalCorregirPerfil').style.display = 'none';
+    }
+
+    function guardarCorreccionPerfil() {
+      const nuevasSkills = document.getElementById('inputSkills').value;
+      document.getElementById('skillsActualesText').textContent = nuevasSkills;
+      cerrarModalPerfil();
+      alert('Perfil actualizado. Las estimaciones de compatibilidad se han ajustado a tus habilidades corregidas.');
+    }
+
+    function explorarVacantesSector(sector) {
+      alert(`Filtrando vacantes compatibles en el sector: ${sector}.`);
+    }
+
+    function postularComparador(oferta) {
+      alert(`Iniciando postulación directa para: ${oferta}.`);
+    }
+
+    function resaltarMejorOpcion() {
+      const filas = document.querySelectorAll('#tablaComparador tbody tr');
+      filas.forEach(tr => {
+        tr.children[1].style.fontWeight = '700';
+      });
+      alert('Se ha destacado la Oferta A por su equilibrio entre modalidad híbrida, ubicación y crecimiento a corto plazo.');
+    }
+  </script>
+</body>
+</html>

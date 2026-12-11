@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Empleo | Prácticas y Primer Empleo</title>
+  <style>
+    /* PALETA 60-30-10 */
+    :root {
+      --dominante-bg: #F5F7FA;      /* 60% Blanco humo */
+      --secundario-navy: #0F294A;   /* 30% Azul marino */
+      --acento-orange: #F97316;     /* 10% Naranja (solo botones de acción) */
+      --acento-orange-hover: #EA580C;
+      --card-bg: #FFFFFF;
+      --border-subtle: #CBD5E1;
+      --text-body: #1E293B;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--dominante-bg);
+      color: var(--text-body);
+      line-height: 1.5;
+    }
+
+    /* ENCABEZADO Y NAVEGACIÓN (30% Azul Marino) */
+    header {
+      background-color: var(--secundario-navy);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.15);
+    }
+
+    .header-top {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-interfaces {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .nav-interfaces a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex: 1;
+      text-align: center;
+    }
+
+    .nav-interfaces a.active {
+      background-color: #FFFFFF;
+      color: var(--secundario-navy);
+      font-weight: 700;
+    }
+
+    /* CONTENEDOR MÓVIL PRINCIPAL */
+    main {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    section.card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(15, 41, 74, 0.05);
+    }
+
+    h1, h2, h3 {
+      color: var(--secundario-navy);
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* BOTONES DE ACCIÓN (10% Naranja) */
+    .btn-action {
+      background-color: var(--acento-orange);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-action:hover {
+      background-color: var(--acento-orange-hover);
+    }
+
+    .btn-action.full {
+      width: 100%;
+    }
+
+    /* BOTONES NEUTROS / CONTROL USUARIO (Sin naranja para respetar regla 10%) */
+    .btn-neutral {
+      background-color: var(--dominante-bg);
+      color: var(--secundario-navy);
+      border: 1px solid var(--secundario-navy);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-neutral:hover {
+      background-color: #E2E8F0;
+    }
+
+    .btn-link-control {
+      background: none;
+      border: none;
+      color: var(--secundario-navy);
+      text-decoration: underline;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    /* FUNCIONALIDAD 1: WIZARD 3 PASOS + IMPORTACIÓN CV */
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 6px;
+    }
+
+    .step-pill {
+      flex: 1;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 6px;
+      border-radius: 6px;
+      background-color: var(--dominante-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+    }
+
+    .step-pill.active {
+      background-color: var(--secundario-navy);
+      color: #FFFFFF;
+      border-color: var(--secundario-navy);
+    }
+
+    .step-panel {
+      display: none;
+    }
+
+    .step-panel.active {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--secundario-navy);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background-color: #FFFFFF;
+      color: var(--text-body);
+    }
+
+    .cv-dropzone {
+      border: 2px dashed var(--secundario-navy);
+      background-color: var(--dominante-bg);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .step-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .feedback-banner {
+      background-color: #E2E8F0;
+      color: var(--secundario-navy);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+      display: none;
+    }
+
+    /* FUNCIONALIDAD 2: FILTROS RÁPIDOS Y RECOMENDACIONES IA */
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--secundario-navy);
+      background-color: #FFFFFF;
+      color: var(--secundario-navy);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background-color: var(--secundario-navy);
+      color: #FFFFFF;
+    }
+
+    .ai-banner {
+      background-color: var(--dominante-bg);
+      border-left: 4px solid var(--secundario-navy);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
+    .ai-banner-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .offer-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background-color: #FFFFFF;
+    }
+
+    .offer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .offer-title {
+      font-weight: 700;
+      color: var(--secundario-navy);
+      font-size: 0.98rem;
+    }
+
+    .offer-company {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .match-tag {
+      background-color: var(--dominante-bg);
+      color: var(--secundario-navy);
+      border: 1px solid var(--secundario-navy);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .offer-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 8px 0;
+    }
+
+    /* CONTROLES DEL USUARIO SOBRE LA IA */
+    .ai-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--dominante-bg);
+      padding-top: 8px;
+      margin-top: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .why-box {
+      display: none;
+      background-color: var(--dominante-bg);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      margin-top: 8px;
+      color: var(--text-body);
+    }
+
+    .undo-bar {
+      display: none;
+      background-color: var(--secundario-navy);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* FUNCIONALIDAD 3: RUTA DE APRENDIZAJE */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--dominante-bg);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-fill {
+      width: 60%;
+      height: 100%;
+      background-color: var(--secundario-navy);
+    }
+
+    .course-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+
+    .course-info h4 {
+      font-size: 0.88rem;
+      color: var(--secundario-navy);
+    }
+
+    .course-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* MODAL EDITAR PREFERENCIAS */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 41, 74, 0.55);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-content {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      padding: 18px;
+      width: 100%;
+      max-width: 420px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 30% SECUNDARIO: ENCABEZADO AZUL MARINO -->
+  <header>
+    <div class="header-top">
+      <div class="brand">Conecta Empleo</div>
+      <span style="font-size: 0.78rem; opacity: 0.9;">Modo Móvil • Estudiantes</span>
+    </div>
+    <nav class="nav-interfaces" aria-label="Selector de interfaces">
+      <a href="index.html" class="active">1. Estudiantes (Móvil)</a>
+      <a href="interfaz2.html">2. Cambio Sector (Web)</a>
+      <a href="interfaz3.html">3. Modo Accesible</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- FUNCIONALIDAD 1: PERFIL CON REGISTRO EN 3 PASOS E IMPORTACIÓN DE CV -->
+    <section class="card" aria-labelledby="titulo-perfil">
+      <h1 id="titulo-perfil">Tu perfil de prácticas en 3 pasos</h1>
+      <p class="subtitle">Importa tu CV para autocompletar o ajusta tus datos manualmente.</p>
+
+      <div id="cvFeedback" class="feedback-banner" role="status"></div>
+
+      <div class="stepper" role="tablist">
+        <div class="step-pill active" id="pill-1">1. Importar CV</div>
+        <div class="step-pill" id="pill-2">2. Carrera</div>
+        <div class="step-pill" id="pill-3">3. Disponibilidad</div>
+      </div>
+
+      <!-- Paso 1 -->
+      <div class="step-panel active" id="step-1">
+        <div class="cv-dropzone">
+          <p style="font-size: 0.85rem; margin-bottom: 8px; color: var(--secundario-navy); font-weight: 600;">
+            ¿Tienes tu CV en PDF o Word?
+          </p>
+          <input type="file" id="cvFile" accept=".pdf,.doc,.docx" style="display: none;" onchange="simularImportacionCV()">
+          <button type="button" class="btn-action" onclick="document.getElementById('cvFile').click()">
+            Importar datos del CV
+          </button>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 6px;">
+            Extracción automática de carrera, ciclo y habilidades
+          </p>
+        </div>
+        <div class="step-actions" style="justify-content: flex-end;">
+          <button type="button" class="btn-neutral" onclick="irAPaso(2)">Continuar sin CV →</button>
+        </div>
+      </div>
+
+      <!-- Paso 2 -->
+      <div class="step-panel" id="step-2">
+        <div class="form-group">
+          <label for="inputNombre">Nombre completo</label>
+          <input type="text" id="inputNombre" value="Camila Torres">
+        </div>
+        <div class="form-group">
+          <label for="inputCarrera">Carrera universitaria / técnica</label>
+          <input type="text" id="inputCarrera" value="Ingeniería de Sistemas">
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn-neutral" onclick="irAPaso(1)">← Atrás</button>
+          <button type="button" class="btn-action" onclick="irAPaso(3)">Siguiente paso</button>
+        </div>
+      </div>
+
+      <!-- Paso 3 -->
+      <div class="step-panel" id="step-3">
+        <div class="form-group">
+          <label for="inputDistrito">Distrito de residencia</label>
+          <select id="inputDistrito">
+            <option value="San Isidro" selected>San Isidro</option>
+            <option value="Miraflores">Miraflores</option>
+            <option value="Santiago de Surco">Santiago de Surco</option>
+            <option value="Los Olivos">Los Olivos</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="inputDisponibilidad">Disponibilidad horaria</label>
+          <select id="inputDisponibilidad">
+            <option value="30h semanales (Pre-profesional)" selected>30h semanales (Prácticas Pre-profesionales)</option>
+            <option value="40h semanales (Profesional)">40h semanales (Prácticas Profesionales)</option>
+            <option value="Part-time tardes">Part-time tardes</option>
+          </select>
+        </div>
+        <div class="step-actions">
+          <button type="button" class="btn-neutral" onclick="irAPaso(2)">← Atrás</button>
+          <button type="button" class="btn-action" onclick="guardarPerfil()">Guardar perfil</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDAD 2: RECOMENDACIONES IA + FILTROS RÁPIDOS + CONTROL DEL USUARIO -->
+    <section class="card" aria-labelledby="titulo-ofertas">
+      <h2 id="titulo-ofertas">
+        <span>Ofertas recomendadas</span>
+        <button type="button" class="btn-neutral" onclick="abrirModalPreferencias()">Editar mis preferencias</button>
+      </h2>
+
+      <!-- Banner de transparencia de IA -->
+      <div class="ai-banner">
+        <div class="ai-banner-header">
+          <span><strong>IA Activa:</strong> Filtrado por <span id="resumenPreferencias">Ing. de Sistemas • San Isidro • 30h</span></span>
+        </div>
+      </div>
+
+      <!-- Filtros rápidos -->
+      <div class="filter-chips" role="group" aria-label="Filtros rápidos">
+        <button type="button" class="chip active" onclick="filtrarOfertas('todas', this)">Todas</button>
+        <button type="button" class="chip" onclick="filtrarOfertas('remoto', this)">Híbrido / Remoto</button>
+        <button type="button" class="chip" onclick="filtrarOfertas('cerca', this)">Cerca de mi distrito</button>
+        <button type="button" class="chip" onclick="filtrarOfertas('sin-exp', this)">Sin experiencia</button>
+      </div>
+
+      <!-- Barra de Deshacer cuando se oculta una oferta -->
+      <div id="undoBar" class="undo-bar" role="alert">
+        <span>Oferta ocultada de tus recomendaciones.</span>
+        <button type="button" class="btn-action" style="padding: 5px 10px; font-size: 0.8rem;" onclick="deshacerOcultar()">
+          Deshacer
+        </button>
+      </div>
+
+      <!-- Lista de ofertas -->
+      <div id="listaOfertas">
+        <article class="offer-card" data-tags="cerca sin-exp" id="oferta-1">
+          <div class="offer-header">
+            <div>
+              <div class="offer-title">Practicante Pre-profesional UX/UI</div>
+              <div class="offer-company">Banca Digital Perú • San Isidro (2.1 km)</div>
+            </div>
+            <span class="match-tag">94% compatible</span>
+          </div>
+          <div class="offer-meta">S/ 1,350 • 30h semanales • Convenio de prácticas</div>
+          <button type="button" class="btn-action full" onclick="postularOferta('Practicante Pre-profesional UX/UI')">
+            Postular en 1 toque
+          </button>
+
+          <!-- Control del usuario sobre la IA -->
+          <div class="ai-controls">
+            <button type="button" class="btn-link-control" onclick="toggleExplicacion('why-1')">¿Por qué veo esto?</button>
+            <button type="button" class="btn-link-control" onclick="ocultarOferta('oferta-1')">No me interesa</button>
+          </div>
+          <div class="why-box" id="why-1">
+            <strong>Motivo de recomendación:</strong> Coincide con tu carrera (<em>Ingeniería de Sistemas</em>), está en tu distrito (<em>San Isidro</em>) y acepta disponibilidad de <em>30h semanales</em>.
+          </div>
+        </article>
+
+        <article class="offer-card" data-tags="remoto sin-exp" id="oferta-2">
+          <div class="offer-header">
+            <div>
+              <div class="offer-title">Practicante Desarrollo Frontend</div>
+              <div class="offer-company">TechAndes Labs • Híbrido (Miraflores)</div>
+            </div>
+            <span class="match-tag">89% compatible</span>
+          </div>
+          <div class="offer-meta">S/ 1,500 • 30h semanales • Mentoría incluida</div>
+          <button type="button" class="btn-action full" onclick="postularOferta('Practicante Desarrollo Frontend')">
+            Postular en 1 toque
+          </button>
+
+          <div class="ai-controls">
+            <button type="button" class="btn-link-control" onclick="toggleExplicacion('why-2')">¿Por qué veo esto?</button>
+            <button type="button" class="btn-link-control" onclick="ocultarOferta('oferta-2')">No me interesa</button>
+          </div>
+          <div class="why-box" id="why-2">
+            <strong>Motivo de recomendación:</strong> Requiere conocimientos base de HTML/CSS/JS detectados en tu CV y ofrece horario flexible universitario.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FUNCIONALIDAD 3: RUTA DE APRENDIZAJE CON CURSOS FALTANTES -->
+    <section class="card" aria-labelledby="titulo-ruta">
+      <h2 id="titulo-ruta">Tu ruta de aprendizaje</h2>
+      <p class="subtitle">Completa estos cursos cortos para subir al 100% de compatibilidad en tus ofertas objetivo.</p>
+
+      <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 4px;">
+        <span>Progreso de perfil</span>
+        <span>3 de 5 habilidades listas</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill"></div>
+      </div>
+
+      <div class="course-item">
+        <div class="course-info">
+          <h4>Prototipado Rápido en Figma</h4>
+          <p>Faltante para: Practicante UX/UI • 4 horas • Certificado</p>
+        </div>
+        <button type="button" class="btn-action" onclick="iniciarCurso('Prototipado Rápido en Figma')">Iniciar</button>
+      </div>
+
+      <div class="course-item">
+        <div class="course-info">
+          <h4>Git y Control de Versiones</h4>
+          <p>Faltante para: Practicante Frontend • 3 horas • Gratis</p>
+        </div>
+        <button type="button" class="btn-action" onclick="iniciarCurso('Git y Control de Versiones')">Iniciar</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: EDITAR MIS PREFERENCIAS DE IA -->
+  <div class="modal-backdrop" id="modalPreferencias" role="dialog" aria-modal="true" aria-labelledby="modalPrefTitulo">
+    <div class="modal-content">
+      <h2 id="modalPrefTitulo">Editar preferencias de IA</h2>
+      <p class="subtitle">Tú decides qué variables usa el algoritmo para recomendarte ofertas y cursos.</p>
+      <div class="form-group">
+        <label for="prefCarrera">Carrera o área de interés</label>
+        <input type="text" id="prefCarrera" value="Ingeniería de Sistemas">
+      </div>
+      <div class="form-group">
+        <label for="prefDistrito">Distrito preferido</label>
+        <input type="text" id="prefDistrito" value="San Isidro">
+      </div>
+      <div class="form-group">
+        <label for="prefHorario">Disponibilidad</label>
+        <input type="text" id="prefHorario" value="30h semanales">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
+        <button type="button" class="btn-neutral" onclick="cerrarModalPreferencias()">Cancelar</button>
+        <button type="button" class="btn-action" onclick="aplicarPreferencias()">Aplicar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function irAPaso(numPaso) {
+      document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.step-pill').forEach(pill => pill.classList.remove('active'));
+      document.getElementById('step-' + numPaso).classList.add('active');
+      document.getElementById('pill-' + numPaso).classList.add('active');
+    }
+
+    function simularImportacionCV() {
+      const fb = document.getElementById('cvFeedback');
+      fb.style.display = 'block';
+      fb.textContent = '✓ CV importado: se detectó "Ingeniería de Sistemas", distrito "San Isidro" y disponibilidad "30h".';
+      irAPaso(2);
+    }
+
+    function guardarPerfil() {
+      const carrera = document.getElementById('inputCarrera').value;
+      const distrito = document.getElementById('inputDistrito').value;
+      const disp = document.getElementById('inputDisponibilidad').value.split(' ')[0];
+      document.getElementById('resumenPreferencias').textContent = `${carrera} • ${distrito} • ${disp}`;
+      const fb = document.getElementById('cvFeedback');
+      fb.style.display = 'block';
+      fb.textContent = '✓ Perfil actualizado. Tus recomendaciones se han recalibrado.';
+    }
+
+    function filtrarOfertas(tag, btn) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.offer-card').forEach(card => {
+        if (tag === 'todas' || card.dataset.tags.includes(tag)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function toggleExplicacion(id) {
+      const box = document.getElementById(id);
+      box.style.display = box.style.display === 'block' ? 'none' : 'block';
+    }
+
+    let ultimaOfertaOculta = null;
+    function ocultarOferta(id) {
+      ultimaOfertaOculta = document.getElementById(id);
+      ultimaOfertaOculta.style.display = 'none';
+      document.getElementById('undoBar').style.display = 'flex';
+    }
+
+    function deshacerOcultar() {
+      if (ultimaOfertaOculta) {
+        ultimaOfertaOculta.style.display = 'block';
+        ultimaOfertaOculta = null;
+      }
+      document.getElementById('undoBar').style.display = 'none';
+    }
+
+    function abrirModalPreferencias() {
+      document.getElementById('modalPreferencias').style.display = 'flex';
+    }
+
+    function cerrarModalPreferencias() {
+      document.getElementById('modalPreferencias').style.display = 'none';
+    }
+
+    function aplicarPreferencias() {
+      const c = document.getElementById('prefCarrera').value;
+      const d = document.getElementById('prefDistrito').value;
+      const h = document.getElementById('prefHorario').value;
+      document.getElementById('resumenPreferencias').textContent = `${c} • ${d} • ${h}`;
+      cerrarModalPreferencias();
+    }
+
+    function postularOferta(titulo) {
+      alert(`¡Postulación enviada a "${titulo}"! Puedes hacer seguimiento en la pestaña Modo Accesible.`);
+    }
+
+    function iniciarCurso(curso) {
+      alert(`Abriendo módulo de aprendizaje: "${curso}".`);
+    }
+  </script>
+</body>
+</html>
